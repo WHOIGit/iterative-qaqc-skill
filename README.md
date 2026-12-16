@@ -27,9 +27,17 @@ Raw data is never modified. A checksum snapshot is verified at the end of the ru
 Claude Code (personal skill):
 
 ```bash
-git clone <repo-url> ~/Claude/everything/code/iterative-qaqc-skill
-ln -s ~/Claude/everything/code/iterative-qaqc-skill ~/.claude/skills/iterative-qaqc
+git clone https://github.com/WHOIGit/iterative-qaqc-skill.git ~/.claude/skills/iterative-qaqc
 ```
+
+To keep the clone somewhere else, symlink it into place instead:
+
+```bash
+git clone https://github.com/WHOIGit/iterative-qaqc-skill.git ~/code/iterative-qaqc-skill
+ln -s ~/code/iterative-qaqc-skill ~/.claude/skills/iterative-qaqc
+```
+
+Update with `git pull`.
 
 For claude.ai, package the folder as a `.skill` file with skill-creator's `package_skill` and upload it under Settings → Capabilities → Skills.
 
