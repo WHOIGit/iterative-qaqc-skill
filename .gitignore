@@ -1,0 +1,13 @@
+# Packaged skill builds (attach to releases instead)
+*.skill
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
