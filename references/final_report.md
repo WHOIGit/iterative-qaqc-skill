@@ -15,7 +15,7 @@ Two reports exist and serve different readers:
 4. Split issues into **established** (they hold whatever the open questions' answers are) and **depends on open questions** (their existence, extent or severity hinges on an assumption).
 5. Make figures in `qaqc/report/figures/` with a script, `qaqc/report/make_figures.py`, run in the suite's venv so it's reproducible. Reuse illustrators where they fit. Give high-priority questions a figure too when one helps the user answer quickly. If a dataviz skill is available, load it before plotting.
 6. **Look at every figure** (open the PNG), and check each caption against what it actually shows. Fix or drop anything misleading.
-7. Write `REPORT.md`, then run `uv run --with markdown python <skill>/scripts/build_report.py qaqc/report/REPORT.md qaqc/report/report.html`. Fix any warnings about missing or unreferenced images.
+7. Write `REPORT.md`, then run `uv run --with markdown python <skill>/scripts/build_report.py qaqc/report/REPORT.md qaqc/report/report.html`. Fix any warnings about missing or unreferenced images. Use the markup conventions below so the actionable parts stand out; open the HTML and check that every badge, card and Q-link rendered (a stray `[ERROR]` in the output means a typo in the token).
 8. If an Artifact/publishing tool is available and the data isn't sensitive, publish `report.html` (it's self-contained) and give the link; otherwise give the file path.
 
 ## Structure
@@ -28,27 +28,38 @@ The three core parts are the findings, the suite, and the open questions. Keep t
 Produced without user input; assumptions are listed in Part 3 and in the suite's README.
 
 ## Summary
+!!! tiles
+    - error: <n> | Errors, established | <issues · records affected>
+    - warning: <n> | Warnings | <how many rest on open questions>
+    - question: <n> | Open questions | <n high · n medium · n low>
+    - ok: <n> | Dimensions found fine | of <n> checked
+
+!!! action "Do these first"
+    1. **<Most important fix>** (issue 1). <One line on why.>
+    2. **Answer Q-001**: <the question>. <How many findings change.>
+
 Three to five sentences: what the data is (as inferred, with confidence), overall verdict for the
-assumed use, the biggest established problems, and how many open questions there are (by priority).
-Severity counts; share of items affected.
+assumed use, the biggest established problems. Share of items affected.
 
 ## Part 1. Findings
 
 ### 1a. Established findings
 Problems that hold regardless of the open questions.
-#### 1. <Plain-language issue name>: <severity>, <how many / how much>
+#### [ERROR] 1. <Plain-language issue name>: <how many / how much>
 What's wrong; where (pattern: which files, periods, groups); likely cause if the evidence supports one
-("likely", with the evidence); impact on the assumed use; suggested action for the data owner.
+("likely", with the evidence); impact on the assumed use.
 Detected by: CHECK-IDs. Example(s): exact locations.
 ![caption that states what the figure shows](figures/issue1.png)
+**Action:** <suggested action for the data owner>.
 ... ordered by severity × extent.
 
 ### 1b. Findings that depend on open questions
-Same format, plus: "Depends on Q-nnn. Under the current assumption (...) this is <X>; if instead
-(...), it would be <Y>."
+Same format, plus a paragraph starting "Rests on Q-nnn." (this marks the card as provisional):
+"Rests on Q-nnn. Under the current assumption (...) this is <X>; if instead (...), it would be <Y>."
 
 ### 1c. Checked and found fine
-A short list. The absence of problems is also a finding.
+A short list, every item starting with [OK]. The absence of problems is also a finding.
+- [OK] <dimension>: <what was checked and found fine>
 
 ## Part 2. The check suite
 
@@ -58,7 +69,8 @@ where they came from (spec / docs / data's own logic / empirical / assumption Q-
 Group the table by quality dimension (integrity, format, completeness, validity, consistency, ...).
 
 ### What it doesn't test
-Be specific and honest. This section matters as much as the one before it.
+!!! gap "What it doesn't test"
+    Be specific and honest. This section matters as much as the one before it.
 - Quality dimensions from the catalog that weren't covered, and why (not applicable / not
   possible without information the user has / not attempted).
 - Problems a careful reviewer could still miss: the blind reviewers' last unflagged findings,
@@ -77,6 +89,9 @@ Then the holdout design (unit, size, what each reviewer saw); the final round's 
 uv tool install / pip install, the run command, outputs, exit codes, how to override config.
 
 ## Part 3. Open questions
+### [HIGH] Q-001 <The question?>
+- **Context:** ...  - **Assumed:** ...  - **If not:** ...  - **Affects:** checks, config key, n findings
+
 The contents of questions.md, ordered by priority (high → low), each with: the question; why it
 matters (which findings and checks change); context and evidence (with a figure where it helps);
 the assumption the suite currently makes; and how to apply a different answer (the config key or
@@ -89,6 +104,28 @@ Optional follow-ups go after the questions, in their own list: actions that need
 ## Appendix: process
 A pointer to qaqc/log.md, and two or three of the most instructive corrections made along the way.
 ```
+
+## Markup conventions
+
+`build_report.py` turns these into styled elements, in light and dark mode. The run report from
+the suite uses the same stylesheet and needs nothing from you.
+
+| Write in REPORT.md | You get |
+|---|---|
+| `[ERROR]` `[WARNING]` `[INFO]` `[OK]` `[GAP]` | Severity badge (icon + label) |
+| `[HIGH]` `[MEDIUM]` `[LOW]` | Priority badge |
+| `### [ERROR] Title` (any heading level, any badge) | The heading and its section become a card, coloured by the badge |
+| `### [HIGH] Q-004 Question?` | Question card with anchor `#q-004` |
+| `Q-004` anywhere else | Link to that question's card (a plain chip if there's no card) |
+| `**Action:** ...` inside a card | Highlighted action line |
+| A paragraph starting `Rests on` or `Depends on` inside a card | Card drawn as provisional (dashed border) |
+| A list where every item starts with `[OK]` | Check-marked "found fine" list |
+| `!!! action "Title"` + indented body | Callout box; also `error`, `warning`, `info`, `gap`, `question`, `note` |
+| `!!! tiles` + indented list `- kind: value \| label \| note` | Row of count tiles; kind is `error`, `warning`, `info`, `ok` or `question` |
+| The first paragraph after the `#` title | Subtitle |
+
+Tokens inside backticks or code blocks stay literal. Matplotlib figures keep a light background
+inside a frame, so they read in dark mode without changes.
 
 ## Visualizations by data kind (pick what shows the issue)
 
