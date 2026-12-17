@@ -526,7 +526,7 @@ details{margin:.5em 0 1em}summary{cursor:pointer;color:var(--ink-2);font-size:13
 .c-question{border-color:var(--q-line);border-left-color:var(--q);background:var(--q-bg)}
 .c-action{border-color:var(--line-2);border-left-color:var(--ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line-2);border-radius:8px;padding:2px 16px 10px;margin:.9em 0;box-shadow:var(--shadow)}
-.card>h3,.card>h4{margin:.7em 0 .4em;display:flex;flex-wrap:wrap;gap:.5em;align-items:center}
+.card>h3,.card>h4{margin:.7em 0 .4em}.card>h3 .badge,.card>h4 .badge{vertical-align:.15em;margin-right:.2em}
 .f-error{border-left-color:var(--crit)}.f-warning{border-left-color:var(--warn)}.f-info{border-left-color:var(--info)}.f-ok{border-left-color:var(--good)}
 .card.dependent{border-style:dashed;border-left-style:solid}
 .card .meta{font-size:12.5px;color:var(--ink-2);margin:0 0 .4em}

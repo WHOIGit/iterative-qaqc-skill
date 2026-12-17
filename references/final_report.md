@@ -89,17 +89,20 @@ Then the holdout design (unit, size, what each reviewer saw); the final round's 
 uv tool install / pip install, the run command, outputs, exit codes, how to override config.
 
 ## Part 3. Open questions
+One line, before the cards: the user can answer any subset; each answer is a config change and a rerun.
+
 ### [HIGH] Q-001 <The question?>
 - **Context:** ...  - **Assumed:** ...  - **If not:** ...  - **Affects:** checks, config key, n findings
 
-The contents of questions.md, ordered by priority (high → low), each with: the question; why it
-matters (which findings and checks change); context and evidence (with a figure where it helps);
+One card per entry in questions.md, ordered by priority (high → low), each with: the question; why
+it matters (which findings and checks change); context and evidence (with a figure where it helps);
 the assumption the suite currently makes; and how to apply a different answer (the config key or
-check to change, then rerun). End with a one-line note that the user can answer any subset
-and ask for a rerun.
+check to change, then rerun).
 
-Optional follow-ups go after the questions, in their own list: actions that needed permission
-(external lookups, downloads, installing tools) and ideas that weren't attempted.
+### Optional follow-ups
+After the question cards, under their own heading so they don't land inside the last card:
+actions that needed permission (external lookups, downloads, installing tools) and ideas that
+weren't attempted.
 
 ## Appendix: process
 A pointer to qaqc/log.md, and two or three of the most instructive corrections made along the way.
@@ -114,7 +117,7 @@ the suite uses the same stylesheet and needs nothing from you.
 |---|---|
 | `[ERROR]` `[WARNING]` `[INFO]` `[OK]` `[GAP]` | Severity badge (icon + label) |
 | `[HIGH]` `[MEDIUM]` `[LOW]` | Priority badge |
-| `### [ERROR] Title` (any heading level, any badge) | The heading and its section become a card, coloured by the badge |
+| `### [ERROR] Title` (any heading level, any badge) | The heading and its section become a card, coloured by the badge. The card runs to the next heading of the same or higher level, or to a `---` line, whichever comes first |
 | `### [HIGH] Q-004 Question?` | Question card with anchor `#q-004` |
 | `Q-004` anywhere else | Link to that question's card (a plain chip if there's no card) |
 | `**Action:** ...` inside a card | Highlighted action line |
@@ -124,7 +127,7 @@ the suite uses the same stylesheet and needs nothing from you.
 | `!!! tiles` + indented list `- kind: value \| label \| note` | Row of count tiles; kind is `error`, `warning`, `info`, `ok` or `question` |
 | The first paragraph after the `#` title | Subtitle |
 
-Tokens inside backticks or code blocks stay literal. Matplotlib figures keep a light background
+Anything that follows the last card of a section but isn't part of it needs its own heading or a `---` line before it; otherwise it lands inside the card. Tokens inside backticks or code blocks stay literal. Matplotlib figures keep a light background
 inside a frame, so they read in dark mode without changes.
 
 ## Visualizations by data kind (pick what shows the issue)

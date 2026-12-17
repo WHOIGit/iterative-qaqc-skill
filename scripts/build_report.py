@@ -13,7 +13,8 @@ content weight (documented in references/final_report.md):
 
   [ERROR] [WARNING] [INFO] [OK] [GAP]  severity badges      [HIGH] [MEDIUM] [LOW]  priority badges
   Q-001                                link to that question's card (a chip if it has none)
-  ### [ERROR] Title                    heading starting with a badge: its section becomes a card
+  ### [ERROR] Title                    heading starting with a badge: its section becomes a card,
+                                       ending at the next heading of the same or higher level, or at ---
   ### [HIGH] Q-001 Question?           question card, anchor #q-001
   **Action:** ...                      highlighted action line inside a card
   Rests on Q-001 ... / Depends on ...  paragraph that marks the card as provisional (dashed border)
@@ -107,6 +108,11 @@ def _cards(body: str) -> str:
         if not m or h.start() < pos:
             continue
         end = next((h2.start() for h2 in heads[i + 1:] if int(h2.group(1)) <= level), len(body))
+        # a horizontal rule (--- in Markdown) also ends the card; it is consumed as the marker
+        hr = re.compile(r"<hr\s*/?>\s*").search(body, h.end(), end)
+        resume = end
+        if hr:
+            end, resume = hr.start(), hr.end()
         kind, attrs = m.group(1).lower(), h.group(2)
         if kind in PRIORITIES:
             cls = f"card question p-{kind}"
@@ -122,7 +128,7 @@ def _cards(body: str) -> str:
             rest = re.sub(r"<p>(\s*(?:Rests on|Depends on)\b)", r'<p class="rests">\1', rest)
         rest = re.sub(r"<p>\s*<strong>Action:</strong>", '<p class="action"><strong>Action:</strong>', rest)
         out += [body[pos:h.start()], f'<div class="{cls}"><h{level}{attrs}>{inner}</h{level}>{rest}</div>\n']
-        pos = end
+        pos = resume
     out.append(body[pos:])
     return "".join(out)
 
